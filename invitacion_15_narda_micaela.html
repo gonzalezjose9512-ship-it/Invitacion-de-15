@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6e4a91">
+<title>Mis 15 años | Narda Micaela</title>
+<style>
+:root{--violet:#6e4a91;--deep:#39264f;--lilac:#e9ddf2;--silver:#c9c4cf;--cream:#fffdfb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--deep);background:linear-gradient(145deg,#f8f2fb,#fffdfb 48%,#eee7f3);text-align:center}
+button{font:inherit;cursor:pointer}
+.cover{min-height:100svh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 50% 35%,#fff 0,#f3eaf8 48%,#ded0e9 100%)}
+.cover-card{width:min(100%,520px);padding:42px 24px;border:1px solid #c9b6d8;border-radius:28px;background:#ffffffd9;box-shadow:0 18px 55px #53386a20}
+.crown{font-size:40px;margin-bottom:10px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:12px Arial,sans-serif;color:#80659a}
+h1{font-size:clamp(36px,9vw,58px);font-weight:normal;margin:12px 0 4px;color:var(--violet)}
+.name{font-size:clamp(20px,5vw,27px);letter-spacing:.08em}
+.age{font-size:72px;line-height:1;color:#b49ac8;margin:12px}
+.open-btn,.rsvp{border:0;border-radius:999px;background:var(--violet);color:white;padding:14px 28px;margin-top:20px;box-shadow:0 7px 18px #6e4a9140}
+main{display:none;padding:24px 16px 50px}
+main.show{display:block}
+.hero{max-width:720px;margin:10px auto 26px;padding:38px 20px;border:1px solid #d4c4df;border-radius:26px;background:#ffffffb8}
+.hero h2{font-size:clamp(32px,7vw,48px);font-weight:normal;color:var(--violet);margin:10px}
+.hero p{font-size:18px;line-height:1.65}
+.section{max-width:720px;margin:18px auto;padding:26px 20px;border:1px solid #ded2e6;border-radius:22px;background:#fffdfbe8;box-shadow:0 8px 25px #39264f0b}
+.section h3{font-size:25px;font-weight:normal;color:var(--violet);margin:0 0 16px}
+.event{padding:14px 0}
+.event+.event{border-top:1px solid #e8dfed}
+.date{font-size:20px;color:#8a6ba2}
+.details{font:15px/1.8 Arial,sans-serif;color:#51445c}
+a{color:var(--violet)}
+.map{display:inline-block;margin-top:12px;padding:10px 17px;border:1px solid #bda8ce;border-radius:30px;text-decoration:none;font:14px Arial,sans-serif}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.unit{min-width:68px;padding:12px 8px;background:#f1e9f6;border-radius:14px}
+.unit strong{display:block;font:26px Arial,sans-serif;color:var(--violet)}
+.unit span{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.rsvp{display:inline-block;text-decoration:none;font:15px Arial,sans-serif}
+footer{font:12px Arial,sans-serif;color:#8b7d94;margin:30px auto 0}
+.event .eyebrow{margin-top:18px}
+.event .countdown{margin:10px auto 4px;gap:6px;flex-wrap:nowrap;max-width:340px}
+.event .unit{flex:1;min-width:0;padding:12px 2px}
+.event .unit span{font-size:10px;letter-spacing:.03em}
+.copy-btn{margin:2px 0 6px;padding:7px 16px;border:1px solid #bda8ce;border-radius:999px;background:#fff;color:var(--violet);font:13px Arial,sans-serif;transition:background .2s,color .2s}
+.copy-btn.copied{background:var(--violet);border-color:var(--violet);color:#fff}
+.note{display:inline-block;margin:2px 0 6px;padding:8px 16px;border-radius:999px;background:#f1e9f6;font:14px Arial,sans-serif;color:var(--deep)}
+.rsvp-form{max-width:340px;margin:16px auto 0;text-align:left}
+.rsvp-form label{display:block;font:13px Arial,sans-serif;color:#6b5a78;margin:0 0 6px 4px}
+.rsvp-form input{width:100%;padding:13px 16px;border:1px solid #cdb9dc;border-radius:14px;background:#fff;color:var(--deep);font:16px Arial,sans-serif}
+.rsvp-form input:focus{outline:2px solid #b49ac8;outline-offset:1px;border-color:var(--violet)}
+.rsvp-form .rsvp{display:block;width:100%;margin-top:14px}
+.error{margin:6px 0 0 4px;font:13px Arial,sans-serif;color:#a33b5c}
+@media(prefers-reduced-motion:no-preference){.cover-card{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <div class="cover-card">
+    <div class="crown">👑</div>
+    <div class="eyebrow">Una celebración especial</div>
+    <h1>Mis 15 años</h1>
+    <div class="name">NARDA MICAELA CARPANCHAY</div>
+    <div class="age">XV</div>
+    <p>Me encantaría compartir este día tan especial con ustedes.</p>
+    <button class="open-btn" onclick="openInvitation()">Abrir invitación ✨</button>
+  </div>
+</section>
+<main id="invitation">
+  <div class="hero">
+    <div class="crown">💜👑</div>
+    <div class="eyebrow">Con mucha alegría</div>
+    <h2>¡Los espero!</h2>
+    <p>Estoy muy emocionada de compartir este momento tan especial con ustedes.<br>Los invito a celebrar mis <strong>15 años</strong>.</p>
+  </div>
+  <section class="section">
+    <h3>⛪ Misa</h3>
+    <div class="event">
+      <div class="date">Domingo 20 de diciembre · 20:30 hs</div>
+      <p class="details"><strong>Catedral de San Miguel de Tucumán</strong><br>Av. 24 de Septiembre 420, San Miguel de Tucumán</p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Catedral+de+San+Miguel+de+Tucum%C3%A1n%2C+Av.+24+de+Septiembre+420&amp;destination_place_id=ChIJB3-CERBcIpQR1ecfu9WzL6M">📍 Cómo llegar</a>
+      <div class="eyebrow">Faltan</div>
+      <div class="countdown" data-target="2026-12-20T20:30:00-03:00" data-done="¡Hoy es la misa! ⛪">
+        <div class="unit"><strong data-unit="days">--</strong><span>Días</span></div>
+        <div class="unit"><strong data-unit="hours">--</strong><span>Horas</span></div>
+        <div class="unit"><strong data-unit="minutes">--</strong><span>Minutos</span></div>
+        <div class="unit"><strong data-unit="seconds">--</strong><span>Segundos</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h3>🥂 Fiesta</h3>
+    <div class="event">
+      <div class="date">Martes 22 de diciembre · 12:00 a 18:30 hs</div>
+      <p class="details"><strong>Quincho Las Torcazas</strong><br>Tafí Viejo, Tucumán</p>
+      <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Quincho+Las+Torcazas%2C+Taf%C3%AD+Viejo%2C+Tucum%C3%A1n&amp;destination_place_id=ChIJSSbp-XpnIpQR5PzL_RjunNc">📍 Cómo llegar</a>
+      <div class="eyebrow">Faltan</div>
+      <div class="countdown" data-target="2026-12-22T12:00:00-03:00" data-done="¡Llegó el gran día! 💜">
+        <div class="unit"><strong data-unit="days">--</strong><span>Días</span></div>
+        <div class="unit"><strong data-unit="hours">--</strong><span>Horas</span></div>
+        <div class="unit"><strong data-unit="minutes">--</strong><span>Minutos</span></div>
+        <div class="unit"><strong data-unit="seconds">--</strong><span>Segundos</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h3>✨ Dress code</h3>
+    <p class="details"><strong>Elegante sport</strong></p>
+  </section>
+  <section class="section">
+    <h3>🏊‍♀️ ¡A disfrutar!</h3>
+    <p class="details">Contamos con cancha de fútbol y piscina. ¡Traigan pelota! Y no se olviden del traje de baño y la toalla.</p>
+  </section>
+  <section class="section">
+    <h3>🎁 Regalo</h3>
+    <p class="details">Su presencia es lo más importante para mí. Si además quieren hacerme un regalo, pueden hacerlo a través de estos datos:</p>
+    <div class="details" style="background:#f7f1fa;border-radius:14px;padding:16px;line-height:2">
+      <strong>Naranja X</strong><br>
+      Titular: Narda Micaela Carpanchay<br>
+      Alias: <strong>NCARPANCHAY11.NX.ARS</strong><br>
+      <button class="copy-btn" type="button" data-copy="NCARPANCHAY11.NX.ARS">📋 Copiar alias</button><br>
+      CBU: <strong>4530000800011314153733</strong>
+    </div>
+    <p class="details">¡Muchas gracias! 💜</p>
+  </section>
+  <section class="section">
+    <h3>💌 Confirmación de asistencia</h3>
+    <p class="details">Por favor, confirmen si van a acompañarme.</p>
+    <p class="note">⏰ Confirmar hasta el <strong>martes 15/12/2026</strong></p>
+    <form class="rsvp-form" id="rsvp-form" novalidate>
+      <label for="guest-name">Nombre y apellido</label>
+      <input id="guest-name" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Ej: Juan Pérez" required>
+      <p class="error" id="name-error" role="alert" hidden>Falta completar el nombre.</p>
+      <button class="rsvp" type="submit">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+  <footer>Con cariño, Narda Micaela 💜</footer>
+</main>
+<script>
+function openInvitation(){
+ document.getElementById('cover').style.display='none';
+ document.getElementById('invitation').classList.add('show');
+ window.scrollTo(0,0);
+}
+
+/* Cuentas regresivas (misa y fiesta) */
+const countdowns=[...document.querySelectorAll('.countdown[data-target]')];
+function updateCountdowns(){
+ const now=Date.now();
+ countdowns.forEach(el=>{
+  if(el.dataset.finished)return;
+  const diff=new Date(el.dataset.target).getTime()-now;
+  if(diff<=0){
+   const p=document.createElement('p');p.className='details';p.textContent=el.dataset.done;
+   el.replaceChildren(p);el.dataset.finished='1';
+   const label=el.previousElementSibling;if(label&&label.classList.contains('eyebrow'))label.hidden=true;
+   return;
+  }
+  const values={days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)};
+  Object.entries(values).forEach(([unit,value])=>{el.querySelector('[data-unit="'+unit+'"]').textContent=String(value).padStart(2,'0');});
+ });
+}
+updateCountdowns();setInterval(updateCountdowns,1000);
+
+/* Copiar alias */
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);return true;}
+ catch(e){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(err){}
+  ta.remove();return ok;
+ }
+}
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+ const original=btn.textContent;
+ btn.addEventListener('click',async()=>{
+  const ok=await copyText(btn.dataset.copy);
+  btn.textContent=ok?'✓ ¡Alias copiado!':'Mantengan presionado el alias para copiarlo';
+  btn.classList.toggle('copied',ok);
+  setTimeout(()=>{btn.textContent=original;btn.classList.remove('copied');},2500);
+ });
+});
+
+/* Confirmación por WhatsApp */
+const phone='5493813256995';
+const form=document.getElementById('rsvp-form');
+const nameInput=document.getElementById('guest-name');
+const nameError=document.getElementById('name-error');
+nameInput.addEventListener('input',()=>{nameError.hidden=true;});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=nameInput.value.trim().replace(/\s+/g,' ');
+ if(!name){nameError.hidden=false;nameInput.focus();return;}
+ const message='¡Hola! Soy '+name+'. Quiero confirmar mi asistencia a los 15 años de Narda Micaela Carpanchay. 💜';
+ const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+ const win=window.open(url,'_blank');
+ if(!win)window.location.href=url;
+});
+</script>
+</body>
+</html>
